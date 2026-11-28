@@ -32,8 +32,9 @@ export function PropostaScreen({
         Revise os termos antes de reservar.
       </h1>
       <p className="font-text text-base mt-4 text-base/80 leading-relaxed max-w-prose">
-        Ao aceitar, você poderá reservar esta cota. A data de validade aparece
-        depois da reserva. A reserva é registrada na rede de testes.
+        Ao aceitar a proposta, você solicita a reserva desta cota.
+        Se a reserva for registrada, a próxima etapa mostra a data de validade.
+        A reserva é registrada na rede de testes.
       </p>
 
       <FaixaContexto cota={cota} reserva={null} soCota />

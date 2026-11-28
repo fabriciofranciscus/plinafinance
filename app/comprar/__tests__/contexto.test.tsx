@@ -185,7 +185,8 @@ describe('frases protegidas N2–N5: mesmas, na mesma ordem relativa (regressão
     ]));
   it('proposta', () =>
     ordem('proposta.tsx', [
-      'Ao aceitar, você poderá reservar esta cota. A data de validade aparece',
+      'Ao aceitar a proposta, você solicita a reserva desta cota.',
+      'Se a reserva for registrada, a próxima etapa mostra a data de validade.',
       'Na rede de testes, o pagamento é simulado.',
       'O desconto reflete o deságio original pago ao cotista mais a margem',
       'Li e compreendi as condições da cessão de direitos creditórios.',

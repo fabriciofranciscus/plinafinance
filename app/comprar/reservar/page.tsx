@@ -68,9 +68,6 @@ function Inner() {
   if (result) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16 md:py-24">
-        <p className="font-details text-[10px] tracking-[0.2em] uppercase text-primary-deep">
-          Reserva ativa
-        </p>
         <h1 className="font-title text-4xl md:text-5xl font-semibold tracking-tight mt-4">
           Reserva registrada.
         </h1>
