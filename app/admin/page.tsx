@@ -284,10 +284,12 @@ export default async function AdminPage() {
           Funil comprador-usuário ({leadsComprador.length})
         </h2>
         <p className="font-text text-sm text-base/70 mb-6 max-w-2xl">
-          Leads de <code className="font-mono text-xs">/comprar/lead</code> e{' '}
-          <code className="font-mono text-xs">/comprar/reservar</code>. Reservas
-          ativas travam a cota por 72h. Caminho A executa close-out: Cota →
-          REALIZADA, NAV/token sobe pra holders.
+          Reservas de cotas em{' '}
+          <code className="font-mono text-xs">/comprar/reservar</code> e cadastros
+          antigos do formulário{' '}
+          <code className="font-mono text-xs">/comprar/lead</code>. Reservas ativas
+          seguram a cota por 72 horas. Caminho A executa a realização: a cota passa
+          a realizada na rede de testes.
         </p>
         <CompradorPipeline
           leads={leadsComprador.map((l) => ({
