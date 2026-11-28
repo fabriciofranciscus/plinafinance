@@ -285,11 +285,9 @@ export default async function AdminPage() {
         </h2>
         <p className="font-text text-sm text-base/70 mb-6 max-w-2xl">
           Reservas de cotas em{' '}
-          <code className="font-mono text-xs">/comprar/reservar</code> e cadastros
-          antigos do formulário{' '}
-          <code className="font-mono text-xs">/comprar/lead</code>. Reservas ativas
-          seguram a cota por 72 horas. Caminho A executa a realização: a cota passa
-          a realizada na rede de testes.
+          <code className="font-mono text-xs">/comprar/reservar</code>. Reservas
+          ativas seguram a cota por 72 horas. Caminho A executa a realização: a cota
+          passa a realizada na rede de testes.
         </p>
         <CompradorPipeline
           leads={leadsComprador.map((l) => ({
