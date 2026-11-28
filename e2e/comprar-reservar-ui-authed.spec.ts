@@ -53,7 +53,7 @@ test('confirmar reserva faz uma chamada em /api/comprar/reserva', async ({
   await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: /confirmar reserva/i }).click();
 
-  await expect(page.getByText('Cota travada pra você.')).toBeVisible();
+  await expect(page.getByText('Cota reservada pra você.')).toBeVisible();
   await expect(page.getByText('Reserva: res_e2e_1')).toBeVisible();
   await expect(
     page.getByRole('link', { name: /ver no stellar expert/i }),
@@ -74,5 +74,5 @@ test('erro 409 da rota aparece na tela e não cria reserva', async ({ page }) =>
   await page.getByRole('button', { name: /confirmar reserva/i }).click();
 
   await expect(page.getByText(/não reservável/i)).toBeVisible();
-  await expect(page.getByText('Cota travada pra você.')).toHaveCount(0);
+  await expect(page.getByText('Cota reservada pra você.')).toHaveCount(0);
 });

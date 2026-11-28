@@ -72,11 +72,11 @@ function Inner() {
           Reserva ativa · 72h
         </p>
         <h1 className="font-title text-4xl md:text-5xl font-semibold tracking-tight mt-4">
-          Cota travada pra você.
+          Cota reservada pra você.
         </h1>
         <p className="font-text text-base/80 mt-4 leading-relaxed max-w-2xl">
-          A Plina vai entrar em contato em até 24h pra qualificar a
-          transferência. Sua janela de reserva expira em{' '}
+          A Plina entra em contato com as próximas etapas. A transferência
+          depende da aprovação da administradora. Sua janela de reserva expira em{' '}
           <span className="font-mono text-sm">
             {new Date(result.expiraEm).toLocaleString('pt-BR', { hour12: false })}
           </span>
@@ -118,11 +118,11 @@ function Inner() {
         Reserva · 72h
       </p>
       <h1 className="font-title text-4xl md:text-5xl font-semibold tracking-tight mt-4">
-        Trave a cota enquanto qualifica.
+        Reserve a cota por 72 horas.
       </h1>
       <p className="font-text text-base/80 mt-4 max-w-2xl leading-relaxed">
-        Confirme a reserva. Após travada, a Plina entra em contato em até 24
-        horas com instruções de qualificação + transferência.
+        Após reservar, a Plina entra em contato com as próximas etapas. A
+        transferência depende da aprovação da administradora.
       </p>
 
       <form onSubmit={submit} className="mt-10 space-y-5">
