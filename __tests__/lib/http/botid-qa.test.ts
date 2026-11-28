@@ -34,12 +34,12 @@ describe('o cliente: os DOIS pontos de registro do BotID usam a MESMA regra', ()
       expect(lerFonte(rel), rel).toMatch(/botIdProtegidos\(\s*process\.env\.NEXT_PUBLIC_BOTID_ENFORCE\s*\)/);
     }
   });
-  it('a lista do cliente: /api/comprar/lead SEMPRE (qualquer valor da flag, inclusive "false"); /api/vender/lead só se a flag não é "false" exato', () => {
+  it('a lista do cliente: /api/vender/lead só se a flag não é "false" exato', () => {
     for (const v of [undefined, '', 'true', 'FALSE', ' false', 'false ', '0', 'no']) {
-      expect(botIdProtegidos(v).map((r) => r.path).sort(), String(v)).toEqual(['/api/comprar/lead', '/api/vender/lead']);
+      expect(botIdProtegidos(v).map((r) => r.path), String(v)).toEqual(['/api/vender/lead']);
     }
-    expect(botIdProtegidos('false').map((r) => r.path)).toEqual(['/api/comprar/lead']);
-    expect(botIdProtegidos('false').every((r) => r.method === 'POST')).toBe(true);
+    expect(botIdProtegidos('false')).toEqual([]);
+    expect(botIdProtegidos(undefined).every((r) => r.method === 'POST')).toBe(true);
   });
   it('lib/http/botid-rotas.ts não importa nada de servidor (é importado no bundle do cliente)', () => {
     const f = lerFonte('lib/http/botid-rotas.ts');
@@ -48,10 +48,10 @@ describe('o cliente: os DOIS pontos de registro do BotID usam a MESMA regra', ()
   });
 });
 
-describe('o servidor: as duas rotas e o login', () => {
+describe('o servidor: a rota de vender e o login', () => {
   it('as variáveis do servidor e do cliente são INDEPENDENTES: BOTID_ENFORCE não afeta a lista do cliente e NEXT_PUBLIC_BOTID_ENFORCE não afeta o servidor', () => {
     process.env.BOTID_ENFORCE = 'false';
-    expect(botIdProtegidos(undefined)).toHaveLength(2);
+    expect(botIdProtegidos(undefined)).toHaveLength(1);
     delete process.env.BOTID_ENFORCE;
     process.env.NEXT_PUBLIC_BOTID_ENFORCE = 'false';
     expect(botIdAtivo()).toBe(true);
@@ -63,11 +63,6 @@ describe('o servidor: as duas rotas e o login', () => {
     expect([401, 403]).toContain(r.status);
     expect(m.capturar).not.toHaveBeenCalled();
     expect(m.consume).not.toHaveBeenCalled();
-  });
-  it('a rota do /comprar/lead é idêntica a 2f01001 e usa checkBotId direto (não a flag)', () => {
-    const f = lerFonte('app/api/comprar/lead/route.ts');
-    expect(f).toContain("from 'botid/server'");
-    expect(f).not.toMatch(/requisicaoEhBot|BOTID_ENFORCE|botIdAtivo/);
   });
   it('só a rota do /vender/lead USA a flag do servidor (import de requisicaoEhBot / leitura de process.env.BOTID_ENFORCE): nenhuma outra rota nem lib', () => {
     const { execSync } = require('node:child_process') as typeof import('node:child_process');

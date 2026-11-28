@@ -2,8 +2,7 @@
  * BotID atrás de flag SÓ para `POST /api/vender/lead` (hotfix 14/11, Atlas; B1 do Argus): em produção o desafio do BotID
  * prendia esse POST e bloqueava a cota de prova. A verificação continua LIGADA por padrão (fail-closed): só o valor EXATO
  * `BOTID_ENFORCE === 'false'` a desliga; ausente, vazio, 'FALSE', ' false', '0' ou qualquer outra coisa = checa. O rate limit
- * e o resto da validação da rota NÃO dependem desta flag. `/api/comprar/lead` é ANÔNIMA (grava lead e memo on-chain) e NÃO
- * usa esta flag: segue sempre com `checkBotId` direto. O cliente tem a flag própria NEXT_PUBLIC_BOTID_ENFORCE (layout.tsx
+ * e o resto da validação da rota NÃO dependem desta flag. O cliente tem a flag própria NEXT_PUBLIC_BOTID_ENFORCE (layout.tsx
  * e instrumentation-client.ts), também só para o path /api/vender/lead.
  */
 

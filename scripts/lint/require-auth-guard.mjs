@@ -33,7 +33,6 @@ const MARKERS = [
 // `app/api` sem `/route.ts`. Valor = justificativa (impressa no resumo).
 const PUBLIC_ROUTES = new Map([
   ['investidor/onboard', 'signup — valida token Privy no handler'],
-  ['comprar/lead', 'captação de lead — BotID + rate-limit'],
   ['vender/simular', 'simulador read-only, sem persistência'],
   ['webhooks/anchor', 'webhook — autenticado por assinatura HMAC (X-Signature), dedupe por eventoId'],
   ['webhooks/docusign', 'webhook — autenticado por HMAC do DocuSign Connect (X-DocuSign-Signature-N); status relido na API'],
