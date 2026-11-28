@@ -13,6 +13,8 @@ import { Keypair } from '@stellar/stellar-sdk';
 const kp = Keypair.random();
 const TX_HASH = 'a'.repeat(64);
 
+test.use({ timezoneId: 'America/Sao_Paulo' });
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(
     ({ pubkey, secret }) => {
@@ -50,10 +52,15 @@ test('confirmar reserva faz uma chamada em /api/comprar/reserva', async ({
   });
 
   await page.goto('/comprar/reservar?cotaId=cota_e2e_1');
+  await expect(page.getByRole('heading', { name: 'Reserve esta cota.' })).toBeVisible();
   await page.getByRole('checkbox').check();
-  await page.getByRole('button', { name: /confirmar reserva/i }).click();
+  await page.getByRole('button', { name: 'Confirmar reserva', exact: true }).click();
 
-  await expect(page.getByText('Cota travada pra você.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Reserva registrada.', exact: true })).toBeVisible();
+  await expect(page.getByText(/^Esta reserva vale até/)).toHaveText(
+    'Esta reserva vale até 12/11/2026, 09:00:00. A compra só se confirma depois da verificação de identidade e da assinatura da cessão. A transferência depende da aprovação da administradora.',
+  );
+  await expect(page.getByText(/próximos passos|próximas etapas|entra(?:rá)? em contato/i)).toHaveCount(0);
   await expect(page.getByText('Reserva: res_e2e_1')).toBeVisible();
   await expect(
     page.getByRole('link', { name: /ver no stellar expert/i }),
@@ -74,5 +81,5 @@ test('erro 409 da rota aparece na tela e não cria reserva', async ({ page }) =>
   await page.getByRole('button', { name: /confirmar reserva/i }).click();
 
   await expect(page.getByText(/não reservável/i)).toBeVisible();
-  await expect(page.getByText('Cota travada pra você.')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Reserva registrada.', exact: true })).toHaveCount(0);
 });

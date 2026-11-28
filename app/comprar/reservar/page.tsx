@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * /comprar/reservar?cotaId=... — reserva expressa (72h).
+ * /comprar/reservar?cotaId=... — reserva expressa.
  *
  * Exige login Privy: o lead é derivado server-side da sessão (sem IDOR). A tela
  * é uma confirmação de consentimento + reserva; nome/email vêm da sessão.
@@ -68,24 +68,22 @@ function Inner() {
   if (result) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-16 md:py-24">
-        <p className="font-details text-[10px] tracking-[0.2em] uppercase text-primary-deep">
-          Reserva ativa · 72h
-        </p>
         <h1 className="font-title text-4xl md:text-5xl font-semibold tracking-tight mt-4">
-          Cota travada pra você.
+          Reserva registrada.
         </h1>
         <p className="font-text text-base/80 mt-4 leading-relaxed max-w-2xl">
-          A Plina vai entrar em contato em até 24h pra qualificar a
-          transferência. Sua janela de reserva expira em{' '}
+          Esta reserva vale até{' '}
           <span className="font-mono text-sm">
             {new Date(result.expiraEm).toLocaleString('pt-BR', { hour12: false })}
           </span>
-          .
+          . A compra só se confirma depois da verificação de identidade e da
+          assinatura da cessão. A transferência depende da aprovação da
+          administradora.
         </p>
 
         <div className="mt-10 border border-light-hairline p-6 bg-document-grey/40">
           <p className="font-details text-[10px] tracking-[0.2em] uppercase text-base/70">
-            Reserva auditável on-chain
+            Reserva registrada na rede de testes
           </p>
           <p className="font-mono text-xs text-base/85 mt-3 break-all">
             Reserva: {result.reservaId}
@@ -115,14 +113,16 @@ function Inner() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 md:py-24">
       <p className="font-details text-[10px] tracking-[0.2em] uppercase text-primary-deep">
-        Reserva · 72h
+        Reserva
       </p>
       <h1 className="font-title text-4xl md:text-5xl font-semibold tracking-tight mt-4">
-        Trave a cota enquanto qualifica.
+        Reserve esta cota.
       </h1>
       <p className="font-text text-base/80 mt-4 max-w-2xl leading-relaxed">
-        Confirme a reserva. Após travada, a Plina entra em contato em até 24
-        horas com instruções de qualificação + transferência.
+        Para reservar, entre com sua conta. A reserva é registrada na rede de
+        testes. A compra só se confirma depois da verificação de identidade e da
+        assinatura da cessão. A transferência depende da aprovação da
+        administradora.
       </p>
 
       <form onSubmit={submit} className="mt-10 space-y-5">
@@ -147,7 +147,7 @@ function Inner() {
           disabled={loading || !consentimento}
           className="bg-base text-lightBg font-details text-xs tracking-[0.2em] uppercase px-8 py-4 hover:bg-primary-deep transition-colors disabled:opacity-50"
         >
-          {loading ? 'Reservando…' : 'Confirmar reserva por 72h'}
+          {loading ? 'Reservando…' : 'Confirmar reserva'}
         </button>
       </form>
     </div>
