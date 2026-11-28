@@ -66,10 +66,13 @@ describe('a faixa aparece nas telas certas, abaixo do parágrafo e sem mudar de 
     expect(antes(screen.getByRole('heading', { level: 1 }), faixa())).toBe(true);
   });
 
-  it('proposta: só "Cota" na faixa; a tabela com "72 horas" continua como conteúdo', () => {
+  it('proposta: só "Cota" na faixa; sem prazo fixo, com a nota de pagamento simulado', () => {
     render(<PropostaScreen cota={cota} loading={false} onAceitar={() => {}} />);
     expect([...faixa().querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['Cota']);
-    expect(screen.getByText('72 horas')).toBeTruthy();
+    expect(screen.queryByText('Validade da reserva')).toBeNull();
+    expect(screen.queryByText('Forma de pagamento')).toBeNull();
+    expect(screen.queryByText(/72\s*(?:h\b|horas)/i)).toBeNull();
+    expect(screen.getByText('Na rede de testes, o pagamento é simulado.')).toBeTruthy();
   });
 
   it('identidade (KYC): cota, valores e a validade real da reserva', () => {
@@ -182,8 +185,8 @@ describe('frases protegidas N2–N5: mesmas, na mesma ordem relativa (regressão
     ]));
   it('proposta', () =>
     ordem('proposta.tsx', [
-      'Ao aceitar, a cota é reservada por 72h em seu nome enquanto você conclui',
-      'v="72 horas"',
+      'Ao aceitar, você poderá reservar esta cota. A data de validade aparece',
+      'Na rede de testes, o pagamento é simulado.',
       'O desconto reflete o deságio original pago ao cotista mais a margem',
       'Li e compreendi as condições da cessão de direitos creditórios.',
     ]));

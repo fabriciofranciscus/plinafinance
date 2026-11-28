@@ -32,8 +32,8 @@ export function PropostaScreen({
         Revise os termos antes de reservar.
       </h1>
       <p className="font-text text-base mt-4 text-base/80 leading-relaxed max-w-prose">
-        Ao aceitar, a cota é reservada por 72h em seu nome enquanto você conclui
-        a cessão. A reserva é registrada on-chain.
+        Ao aceitar, você poderá reservar esta cota. A data de validade aparece
+        depois da reserva. A reserva é registrada na rede de testes.
       </p>
 
       <FaixaContexto cota={cota} reserva={null} soCota />
@@ -43,9 +43,11 @@ export function PropostaScreen({
         <Row k="Valor de face" v={BRL.format(cota.valorCarta)} />
         <Row k="Desconto Plina" v={`− ${BRL.format(desconto)} (${descontoPct}%)`} accent />
         <Row k="Valor a pagar" v={BRL.format(paga)} big />
-        <Row k="Forma de pagamento" v="TED / Pix / financiamento próprio" />
-        <Row k="Validade da reserva" v="72 horas" />
       </div>
+
+      <p className="mt-4 font-text text-sm text-base/80 max-w-prose leading-relaxed">
+        Na rede de testes, o pagamento é simulado.
+      </p>
 
       <p className="mt-4 font-mono text-xs text-base/65 max-w-prose leading-relaxed">
         O desconto reflete o deságio original pago ao cotista mais a margem
