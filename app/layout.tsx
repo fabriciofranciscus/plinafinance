@@ -83,7 +83,7 @@ export default async function RootLayout({
             no /vender). checkBotId() já tem esse bypass server-side; aqui
             replicamos pro client. */}
         {/* Hotfix 14/11 (Atlas; B1 do Argus): o path /api/vender/lead fica atrás de NEXT_PUBLIC_BOTID_ENFORCE (padrão LIGADO;
-            só 'false' exato o tira). /api/comprar/lead é anônima e fica SEMPRE protegida. A variável é lida no BUILD:
+            só 'false' exato o tira). A variável é lida no BUILD:
             definir/remover em Production exige REDEPLOY. Mesma regra do instrumentation-client.ts. */}
         {process.env.NODE_ENV === "production" && (
           <BotIdClient protect={botIdProtegidos(process.env.NEXT_PUBLIC_BOTID_ENFORCE)} />

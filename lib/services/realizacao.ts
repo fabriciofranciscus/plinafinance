@@ -6,7 +6,7 @@
  * equipamento). Diferencial competitivo durável da Plina.
  *
  * Fluxo de estados:
- *   1. Lead capturado (LeadComprador NOVO)
+ *   1. Lead do comprador logado resolvido ou criado (LeadComprador NOVO)
  *   2. Lead qualificado (operador → QUALIFICADO)
  *   3. Reserva criada (Cota → RESERVADA, expira 72h)
  *   4. Sinal pago (Reserva → status CONFIRMADA mas Cota segue RESERVADA)
@@ -22,7 +22,6 @@ import { STELLAR_NETWORK } from '../stellar/config';
 import {
   CaminhoRealizacao,
   LeadCompradorStatus,
-  LeadCompradorTipo,
   Prisma,
   ReservaStatus,
   StatusCota,
@@ -35,115 +34,7 @@ import {
 
 const RESERVA_DURACAO_HORAS = 72;
 
-/** Janela de dedup pra evitar N txs Stellar por reenvio do form de lead. */
-export const LEAD_DEDUP_WINDOW_MS = 24 * 60 * 60 * 1000;
-
-// ─── 1. Captura de lead comprador ───────────────────────────────────────────
-
-export interface CapturarLeadCompradorInput {
-  nome: string;
-  email: string;
-  telefone?: string;
-  documento?: string; // CPF ou CNPJ
-  tipo: LeadCompradorTipo;
-  intencaoBem?: string;
-  faixaCapital?: string;
-  prazoDecisao?: string;
-  consentimentoLgpd: boolean;
-  origem?: string;
-  utmSource?: string;
-  utmMedium?: string;
-  utmCampaign?: string;
-}
-
-export interface CapturarLeadCompradorResult {
-  leadId: string;
-  payloadHash: string;
-  txHash: string;
-}
-
-export async function capturarLeadComprador(
-  input: CapturarLeadCompradorInput,
-): Promise<CapturarLeadCompradorResult> {
-  if (!input.consentimentoLgpd) {
-    throw new Error('Consentimento LGPD obrigatório.');
-  }
-  if (!input.nome.trim() || !input.email.trim()) {
-    throw new Error('Nome e email obrigatórios.');
-  }
-
-  const normalizedEmail = input.email.toLowerCase().trim();
-
-  // F-21 dedup: se o lead já tem audit on-chain recente, reusar o txHash em
-  // vez de submeter outra tx Stellar. Reenvio acidental do form é o caso
-  // comum — sem isso, cada reload virava poluição on-chain.
-  const recentAudit = await db.eventoAudit.findFirst({
-    where: {
-      acao: 'LEAD_COMPRADOR_CAPTURADO',
-      leadComprador: { email: normalizedEmail },
-      criadoEm: { gte: new Date(Date.now() - LEAD_DEDUP_WINDOW_MS) },
-      stellarTxHash: { not: null },
-      payloadHash: { not: null },
-    },
-    orderBy: { criadoEm: 'desc' },
-    select: { stellarTxHash: true, payloadHash: true, payloadJson: true },
-  });
-
-  const payload = buildAuditPayload('lead_comprador', undefined, {
-    email: normalizedEmail,
-    tipo: input.tipo,
-    intencaoBem: input.intencaoBem ?? null,
-    faixaCapital: input.faixaCapital ?? null,
-    consentimentoLgpd: true,
-    origem: input.origem ?? 'organico',
-  });
-  const onChain = recentAudit?.stellarTxHash && recentAudit.payloadHash
-    ? { txHash: recentAudit.stellarTxHash, payloadHash: recentAudit.payloadHash }
-    : await registerOnChainHash(payload);
-
-  const lead = await db.$transaction(async (tx) => {
-    const upserted = await tx.leadComprador.upsert({
-      where: { email: normalizedEmail },
-      create: {
-        nome: input.nome.trim(),
-        email: normalizedEmail,
-        telefone: input.telefone?.trim() || null,
-        documento: input.documento?.replace(/\D/g, '') || null,
-        tipo: input.tipo,
-        intencaoBem: input.intencaoBem?.trim() || null,
-        faixaCapital: input.faixaCapital?.trim() || null,
-        prazoDecisao: input.prazoDecisao?.trim() || null,
-        origem: input.origem ?? 'organico',
-        utmSource: input.utmSource ?? null,
-        utmMedium: input.utmMedium ?? null,
-        utmCampaign: input.utmCampaign ?? null,
-        status: LeadCompradorStatus.NOVO,
-      },
-      update: {
-        nome: input.nome.trim(),
-        telefone: input.telefone?.trim() || undefined,
-        intencaoBem: input.intencaoBem?.trim() || undefined,
-      },
-    });
-    await tx.eventoAudit.create({
-      data: {
-        acao: 'LEAD_COMPRADOR_CAPTURADO',
-        operador: 'self-service',
-        leadCompradorId: upserted.id,
-        payloadJson: payload as unknown as Prisma.InputJsonValue,
-        payloadHash: onChain.payloadHash,
-        stellarTxHash: onChain.txHash,
-      },
-    });
-    return upserted;
-  });
-
-  return {
-    leadId: lead.id,
-    payloadHash: onChain.payloadHash,
-    txHash: onChain.txHash,
-  };
-}
+// ─── 1. Lead comprador (do comprador logado) ────────────────────────────────
 
 /**
  * Resolve (ou cria) o LeadComprador do comprador LOGADO (Pessoa via Privy).
@@ -154,8 +45,7 @@ export async function capturarLeadComprador(
  * senão por email (o @unique do model), senão cria — carimbando `pessoaId`
  * quando disponível. A reserva (passo 3) roda ANTES do KYC (passo 4), então
  * `pessoaId` pode vir null; o carimbo acontece quando a Pessoa existir.
- * Espelha o upsert-por-email de `capturarLeadComprador` + o stamping de
- * `pessoaId` de `capturarLead` (originacao.ts).
+ * Mesmo stamping de `pessoaId` do `capturarLead` (originacao.ts).
  */
 export async function resolverLeadCompradorPorPessoa(input: {
   pessoaId?: string | null;

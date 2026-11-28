@@ -313,9 +313,9 @@ async function main() {
   // ── 7. REALIZAR ───────────────────────────────────────────────────────────────────────────────────────────────
   titulo(6, TOTAL, 'REALIZAR — comprador reserva a cota A e a realização (Caminho A) entra no razão');
   const sufC = randomBytes(4).toString('hex');
-  const leadC = await real.capturarLeadComprador({ nome: 'Comprador de Teste', email: `comprador-${sufC}@example.invalid`, tipo: 'PESSOA_FISICA', consentimentoLgpd: true, origem: 'smoke-ciclo' });
-  ok(`lead comprador — ${link(leadC.txHash)}`);
-  const reserva = await real.criarReserva({ cotaId: cotaA.cotaId, leadCompradorId: leadC.leadId });
+  const leadC = await real.resolverLeadCompradorPorPessoa({ nome: 'Comprador de Teste', email: `comprador-${sufC}@example.invalid` });
+  ok('lead comprador criado (como o comprador logado; sem tx: a captação anônima foi removida)');
+  const reserva = await real.criarReserva({ cotaId: cotaA.cotaId, leadCompradorId: leadC.id });
   ok(`reserva criada — ${link(reserva.txHash)}`);
   const realizada = await real.executarCaminhoA({ reservaId: reserva.reservaId, valorRealizado: '90000.00', operador: OPERADOR });
   ok(`realização: spread R$ ${realizada.spread} — ${link(realizada.txHash)}`);
