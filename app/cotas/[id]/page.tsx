@@ -165,7 +165,7 @@ export default async function CotaDetailPage({ params }: PageProps) {
 
       <section>
         <h2 className="font-title text-xl font-semibold tracking-tight mb-4">
-          Detalhes que você só vê depois de qualificar
+          Dados que não são exibidos nesta fase
         </h2>
         <ul className="space-y-2 font-text text-sm text-base/75 max-w-prose">
           <li>· Administradora exata da cota.</li>
@@ -174,9 +174,9 @@ export default async function CotaDetailPage({ params }: PageProps) {
           <li>· Documentação completa (extrato + comprovante de contemplação).</li>
         </ul>
         <p className="font-text text-xs text-base/70 mt-4 leading-relaxed max-w-prose">
-          Pré-revelar essas informações expõe o vendedor original sem
-          contrato firmado. Política de privacidade alinhada à LGPD e ao
-          princípio do whitepaper §9: PII off-chain, on-chain só hash.
+          Estas informações identificam o vendedor original e não são exibidas
+          nesta tela. On-chain ficam o hash da cessão, o NAV e os endereços
+          públicos.
         </p>
       </section>
     </div>

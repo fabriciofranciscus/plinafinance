@@ -51,21 +51,13 @@ export default async function CotasPage() {
           >
             Comprar cota →
           </Link>
-          <span className="text-base/70">·</span>
-          <Link
-            href="/comprar/lead"
-            className="font-details tracking-[0.2em] uppercase underline text-base/70 hover:text-signal-700"
-          >
-            Qualificar-me
-          </Link>
         </div>
       </header>
 
       {cotas.length === 0 ? (
         <p className="font-text text-base/70">
           Nenhuma cota com deságio de revenda definido no momento. O pool
-          tem {total} cotas ativas. Volte em breve ou cadastre alerta na
-          página de qualificação.
+          tem {total} cotas ativas. Volte em breve.
         </p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-base/15 border border-light-hairline">
@@ -85,8 +77,8 @@ export default async function CotasPage() {
 
       <p className="mt-8 font-text text-xs text-base/70 max-w-2xl">
         Identificadores administrativos (número de grupo, administradora,
-        titular original) são revelados apenas após qualificação. On-chain
-        circula apenas hash da cessão, NAV e endereços públicos.
+        titular original) não são exibidos nesta fase. On-chain ficam o
+        hash da cessão, o NAV e os endereços públicos.
       </p>
     </div>
   );
