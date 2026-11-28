@@ -146,13 +146,12 @@ export default async function CotaDetailPage({ params }: PageProps) {
             href={`/comprar/reservar?cotaId=${cota.id}`}
             className="inline-block bg-base text-lightBg font-details text-xs tracking-[0.2em] uppercase px-8 py-4 hover:bg-signal-700 transition-colors"
           >
-            Reservar por 72h →
+            Reservar →
           </Link>
           <p className="font-text text-xs text-base/70 mt-4 max-w-prose leading-relaxed">
-            A reserva trava a cota por 72 horas pra você qualificar capital +
-            preparar transferência. Após qualificação, Plina coordena a
-            transferência de titularidade na administradora. Contrato com
-            hash on-chain após assinatura.
+            A reserva exige login. A compra só se confirma depois da
+            verificação de identidade e da assinatura da cessão. A
+            transferência depende da aprovação da administradora.
           </p>
         </section>
       ) : (
@@ -166,7 +165,7 @@ export default async function CotaDetailPage({ params }: PageProps) {
 
       <section>
         <h2 className="font-title text-xl font-semibold tracking-tight mb-4">
-          Detalhes que você só vê depois de qualificar
+          Dados que não são exibidos nesta fase
         </h2>
         <ul className="space-y-2 font-text text-sm text-base/75 max-w-prose">
           <li>· Administradora exata da cota.</li>
@@ -175,9 +174,9 @@ export default async function CotaDetailPage({ params }: PageProps) {
           <li>· Documentação completa (extrato + comprovante de contemplação).</li>
         </ul>
         <p className="font-text text-xs text-base/70 mt-4 leading-relaxed max-w-prose">
-          Pré-revelar essas informações expõe o vendedor original sem
-          contrato firmado. Política de privacidade alinhada à LGPD e ao
-          princípio do whitepaper §9: PII off-chain, on-chain só hash.
+          Estas informações identificam o vendedor original e não são exibidas
+          nesta tela. On-chain ficam o hash da cessão, o NAV e os endereços
+          públicos.
         </p>
       </section>
     </div>
