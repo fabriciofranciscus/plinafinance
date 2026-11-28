@@ -3,18 +3,17 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { botIdProtegidos } from '@/lib/http/botid-rotas';
 
-describe('botIdProtegidos (cliente): /comprar/lead SEMPRE; /vender/lead só sem a flag exata "false"', () => {
-  const COMPRAR = { path: '/api/comprar/lead', method: 'POST' };
+describe('botIdProtegidos (cliente): /vender/lead só sem a flag exata "false"', () => {
   const VENDER = { path: '/api/vender/lead', method: 'POST' };
 
-  it('flag ausente, vazia ou diferente de "false": as DUAS rotas protegidas (fail-closed)', () => {
+  it('flag ausente, vazia ou diferente de "false": /api/vender/lead protegida (fail-closed)', () => {
     for (const v of [undefined, '', 'true', 'FALSE', ' false', 'false ', '0', 'off']) {
-      expect(botIdProtegidos(v)).toEqual([VENDER, COMPRAR]);
+      expect(botIdProtegidos(v)).toEqual([VENDER]);
     }
   });
 
-  it('flag "false" exata: só /api/comprar/lead segue protegida', () => {
-    expect(botIdProtegidos('false')).toEqual([COMPRAR]);
+  it('flag "false" exata: lista vazia', () => {
+    expect(botIdProtegidos('false')).toEqual([]);
   });
 });
 
@@ -44,7 +43,7 @@ describe('instrumentation-client: initBotId usa a MESMA lista do layout', () => 
     expect(inst).toMatch(/from '@\/lib\/http\/botid-rotas'/);
   });
 
-  it('com a flag "false" o registro do cliente chama initBotId só com /comprar/lead; sem flag, com as duas', async () => {
+  it('com a flag "false" o registro do cliente chama initBotId com a lista vazia; sem flag, com /vender/lead', async () => {
     const { vi } = await import('vitest');
     const chamadas: unknown[] = [];
     vi.resetModules();
@@ -56,8 +55,8 @@ describe('instrumentation-client: initBotId usa a MESMA lista do layout', () => 
     await import('../../../instrumentation-client');
     vi.doUnmock('botid/client/core');
     expect(chamadas).toEqual([
-      { protect: [{ path: '/api/comprar/lead', method: 'POST' }] },
-      { protect: [{ path: '/api/vender/lead', method: 'POST' }, { path: '/api/comprar/lead', method: 'POST' }] },
+      { protect: [] },
+      { protect: [{ path: '/api/vender/lead', method: 'POST' }] },
     ]);
   });
 });
